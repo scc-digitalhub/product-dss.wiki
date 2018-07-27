@@ -1,5 +1,7 @@
 
-> <Parameter name="PROPERTY-NAME">PROPERTY-VALUE</Parameter> <br>
+In order to define the necessary parameters of the custom authentication of DSS using OAUTH2 protocol we need to add the proper values inside the file <PRODUCT_HOME>/repository/conf/security/authenticators.xml
+
+> <Parameter name="PROPERTY-NAME">PROPERTY-VALUE</Parameter> 
 
 | PROPERTY-NAME | DESCRIPTION |
 | --- | --- |
