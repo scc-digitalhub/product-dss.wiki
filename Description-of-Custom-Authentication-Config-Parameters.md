@@ -5,37 +5,19 @@
 | --- | --- |
 | OauthProviderName | The name of the provider that will appear on the login button |
 | LoginPage | The default login page |
-| OauthProviderName | The name of the provider that will appear on the login button |
-| LoginPage | The default login page |
-| OauthProviderName | The name of the provider that will appear on the login button |
-| LoginPage | The default login page |
-| OauthProviderName | The name of the provider that will appear on the login button |
-| LoginPage | The default login page |
-| OauthProviderName | The name of the provider that will appear on the login button |
-| LoginPage | The default login page |
+| IdentityProviderSSOServiceURL | The URL of the OAUTH2 provider |
+| LandingPage | The custom login page that contains the ‘Login With’ button.If empty it will directly  redirect to the IdentityProviderSSOServiceURL |
+| RedirectURL | The callback page where the service redirects the user-agent after an authorization code is granted |
+| UserProvisioningEnabled | Boolean value to create or not the user on the fly if it doesn’t exist |
+| TenantDefault | The default tenant to whom attach the users if the tenant doesn’t exist |
+| TenantProvisioningEnabled | Boolean value to create or not the tenant on the fly if it doesn’t exist. If the value is false then the user will belong to the TenantDefault |
+| ProvisioningDefaultRole | The default roles to which will belong the users created on the fly. |
+| ClientID | The Clientid value of the Client Application |
+| ClientID | The Clientid value of the Client Application |
+| ClientID | The Clientid value of the Client Application |
+| ClientID | The Clientid value of the Client Application |
 
-PROPERTY-NAME
-DESCRIPTION
-OauthProviderName
-The name of the provider that will appear on the login button
-LoginPage
-The default login page
-IdentityProviderSSOServiceURL
-The URL of the OAUTH2 provider
-LandingPage
-The custom login page that contains the ‘Login With’ button.If empty it will directly  redirect to the IdentityProviderSSOServiceURL.
-RedirectURL
-The callback page where the service redirects the user-agent after an authorization code is granted
-UserProvisioningEnabled
-Boolean value to create or not the user on the fly if it doesn’t exist
-TenantDefault
-The default tenant to whom attach the users if the tenant doesn’t exist
-TenantProvisioningEnabled
-Boolean value to create or not the tenant on the fly if it doesn’t exist. If the value is false then the user will belong to the TenantDefault
-ProvisioningDefaultRole
-The default roles to which will belong the users created on the fly.
-ClientID
-The Clientid value of the Client Application
+
 ClientSecret
 The ClientSecret value of the Client Application
 AuthorizationURL
