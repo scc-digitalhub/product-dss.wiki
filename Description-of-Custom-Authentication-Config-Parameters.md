@@ -13,9 +13,11 @@
 | TenantProvisioningEnabled | Boolean value to create or not the tenant on the fly if it doesn’t exist. If the value is false then the user will belong to the TenantDefault |
 | ProvisioningDefaultRole | The default roles to which will belong the users created on the fly. |
 | ClientID | The Clientid value of the Client Application |
-| ClientID | The Clientid value of the Client Application |
-| ClientID | The Clientid value of the Client Application |
-| ClientID | The Clientid value of the Client Application |
+| ClientSecret | The ClientSecret value of the Client Application |
+| AuthorizationURL | The API authorization endpoint |
+| TokenURL | The API token endpoint: the application requests an access token from the API, by passing the authorization code along with the authentication details, including the client secret, to the API token endpoint. |
+| TokenURL | The API token endpoint: the application requests an access token from the API, by passing the authorization code along with the authentication details, including the client secret, to the API token endpoint. |
+| TokenURL | The API token endpoint: the application requests an access token from the API, by passing the authorization code along with the authentication details, including the client secret, to the API token endpoint. |
 
 
 ClientSecret
