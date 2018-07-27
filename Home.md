@@ -11,7 +11,7 @@ Given below are the steps you need to follow to build the product from source co
 * **mvn clean install -Dmaven.test.skip=true -o**  The binary and source distributions, without running any of the unit tests, in offline mode. This can be done only if you have already built the source`` at least once.<br>
 
 3.  You can find the new binary pack (ZIP file) in the 
-<PRODUCT_HOME> /modules/distribution/target directory 
+<PRODUCT_HOME>/modules/distribution/target directory 
 4.  Unzip this file in order to start the configuration of the environment 
 5.  Download the JDBC driver for MySQL from https://dev.mysql.com/downloads/connector/j and copy it to <PRODUCT_HOME>/repository/components/lib directory.
 6.  Download ther PostgreSQL driver from  https://jdbc.postgresql.org/download.html  and copy it to <PRODUCT_HOME>/repository/components/lib directory.
@@ -92,4 +92,4 @@ To start the server, you run the script wso2server.bat (on Windows) or wso2serve
 	</servlet-mapping>
 
 11. You can populate the environment with the default samples inside the product by running:<br>
-> cd <PRODUCT_HOME>/> samples; ant clean; ant
+> cd <PRODUCT_HOME/> samples; ant clean; ant
