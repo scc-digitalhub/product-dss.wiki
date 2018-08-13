@@ -6,9 +6,9 @@ Given below are the steps you need to follow to build the product from source co
 
 1. Git clone the product-level repository https://github.com/coinnovationlab/product-dss.git.<br>
 2. Use one of the following commands to build your repository and create complete release artifacts of WSO2 DSS.<br>
-* **mvn clean install**                    The binary and source distributions.<br>
-* **mvn clean install -Dmaven.test.skip=true**  The binary and source distributions, without running any of the unit tests.<br>
-* **mvn clean install -Dmaven.test.skip=true -o**  The binary and source distributions, without running any of the unit tests, in offline mode. This can be done only if you have already built the source`` at least once.<br>
+> * **mvn clean install**                    The binary and source distributions.<br>
+> * **mvn clean install -Dmaven.test.skip=true**  The binary and source distributions, without running any of the unit tests.<br>
+> * **mvn clean install -Dmaven.test.skip=true -o**  The binary and source distributions, without running any of the unit tests, in offline mode. This can be done only if you have already built the source`` at least once.<br>
 
 3.  You can find the new binary pack (ZIP file) in the 
 <PRODUCT_HOME>/modules/distribution/target directory 
