@@ -62,7 +62,6 @@ To start the server, you run the script wso2server.bat (on Windows) or wso2serve
 	     <Parameter name="ScopesListUserInfo">profile.basicprofile.me profile.accountprofile.me user.roles.me user.roles.read</Parameter>
 	     <Parameter name="ScopesListRoleInfo">user.roles.me user.roles.read</Parameter>
 	     <Parameter name="UserNameField">username</Parameter>
-	     <Parameter name="RolePrefix">YOUUR_ROLE_PREFIX</Parameter>
 	     <Parameter name="RoleContext">YOUR_ROLE_CONTEXT</Parameter>
 	     <Parameter name="SelectTenantURL">https://localhost:9444/carbon/oauth2-sso-acs/select_tenant.jsp</Parameter>
              <Parameter name="TenantSelectedURL">https://localhost:9444/forwardtenant</Parameter>
