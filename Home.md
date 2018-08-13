@@ -16,12 +16,14 @@ Given below are the steps you need to follow to build the product from source co
 5.  Download the JDBC driver for MySQL from https://dev.mysql.com/downloads/connector/j and copy it to <PRODUCT_HOME>/repository/components/lib directory.
 6.  Download ther PostgreSQL driver from  https://jdbc.postgresql.org/download.html  and copy it to <PRODUCT_HOME>/repository/components/lib directory.
 7.  Open ./repository/conf/carbon.xml and set 2 the value of Offset <Offset>0</Offset>  (optional if you have several WSO2 products installed)
-Changing the default database (using mysql instead of h2 default db for WSO2 products)
-	mysql -u root -p
-	create database dss
-	GRANT ALL ON dss.* TO dssadmin@localhost IDENTIFIED BY "dssadmin";
-mysql -u dssadmin -p dss < '<PRODUCT_HOME>/dbscripts/mysql.sql';  OR mysql5.7.sql
-8.  Open the <PRODUCT_HOME>/repository/conf/datasources/master-datasources.xml file and locate the <datasource> configuration element
+8.  Changing the default database (using mysql instead of h2 default db for WSO2 products)
+>  
+     mysql -u root -p
+     create database dss
+     GRANT ALL ON dss.* TO dssadmin@localhost IDENTIFIED BY "dssadmin";
+     mysql -u dssadmin -p dss < '<PRODUCT_HOME>/dbscripts/mysql.sql';  OR mysql5.7.sql
+
+9.  Open the <PRODUCT_HOME>/repository/conf/datasources/master-datasources.xml file and locate the `<datasource>` configuration element.<br>
 You simply have to update the URL pointing to your MySQL database, the username, and password required to access the database and the MySQL driver details 	 
 10.  Run the product in the following modes:<br>
 * **Default**  
