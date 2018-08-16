@@ -72,25 +72,14 @@ To start the server, you run the script wso2server.bat (on Windows) or wso2serve
 <br>
       * Edit the file repository/conf/tomcat/web.xml by adding the cookie-config tag: <br>
 
-> <session-config>
+>
+        <session-config>
 		<session-timeout>30</session-timeout>
 		<cookie-config>
 		         <name>JSESSIONID_DSS</name>
 		</cookie-config>
 	</session-config>
 <br>
-        *Edit the files  /repository/conf/tomcat/web.xml and  repository/conf/tomcat/carbon/WEB-INF/web.xml by adding the following:
-<br>
-
-> <!-- Servlet to forward the user after selecting the tenant -->
-	<servlet>
-		<servlet-name>SSOForwardSelectedTenant</servlet-name>
-                <servlet-class>org.wso2.carbon.identity.authenticator.oauth2.sso.ui.SSOForwardSelectedTenant</servlet-class>
-	</servlet>
-	<servlet-mapping>
-		<servlet-name>SSOForwardSelectedTenant</servlet-name>
-		<url-pattern>/forwardtenant</url-pattern>
-	</servlet-mapping>
-
+        
 11. You can populate the environment with the default samples inside the product by running:<br>
 > cd <PRODUCT_HOME/> samples; ant clean; ant
