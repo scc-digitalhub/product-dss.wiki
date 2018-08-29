@@ -71,6 +71,6 @@ Locate HTTPS connector and set
 > org.owasp.csrfguard.UnprotectedMethods=GET,POST   - this is to support oauth2 extra POST servlet(/forwardmultitenant)
 * Edit  <PRODUCT_HOME>/repository/conf/security/secret-conf.properties
 > keystore.identity.alias=mydomain.com
-* Remember to update the file authenticators.xml according to the new proxy config: 
+* Remember to update the file authenticators.xml according to the new proxy config: <br/>
 Example: 
-> <Parameter name="LandingPage">https://mydomain.com/dss/carbon/oauth2-sso-acs/custom_login.jsp</Parameter>
+`<Parameter name="LandingPage">https://mydomain.com/dss/carbon/oauth2-sso-acs/custom_login.jsp</Parameter>`
