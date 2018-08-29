@@ -1,4 +1,3 @@
-# Deployment Guidelines in Production
 ## Changing the default keystore
 **1. Re-generate the keystore inside _<PRODUCT_HOME>/repository/resources/security_:**<br/>
 	These commands allow you to generate a new Java Keytool keystore file, create a CSR, and import certificates:
@@ -19,9 +18,9 @@ keytool -list -v -keystore keystore.jks -alias mydomain
 
 
 **Example:**<br/>
-* keytool -genkey -alias mydomain -keyalg RSA -keystore wso2carbonDev.jks -keysize 2048 -validity 3650 -dname "CN=mydomain,OU=test,O=test,L=test,S=test,C=TS"  -storepass mypassword -keypass mypassword
-* keytool -export -alias innovation.deda.com -file pubkey.cer -keystore wso2carbonDev.jks -storepass albana -noprompt
-* keytool -import -trustcacerts -alias innovation.deda.com -file pubkey.cer -keystore client-truststoreDev.jks -storepass albana -noprompt
+* `keytool -genkey -alias mydomain -keyalg RSA -keystore wso2carbonDev.jks -keysize 2048 -validity 3650 -dname "CN=mydomain,OU=test,O=test,L=test,S=test,C=TS"  -storepass mypassword -keypass mypassword`
+* `keytool -export -alias innovation.deda.com -file pubkey.cer -keystore wso2carbonDev.jks -storepass albana -noprompt`
+* `keytool -import -trustcacerts -alias innovation.deda.com -file pubkey.cer -keystore client-truststoreDev.jks -storepass albana -noprompt`
 
 **2. Update the following files with the new keyStore name and domain alias:**<br/>
 > <PRODUCT_HOME>/repository/conf/carbon.xml<br/>
@@ -43,8 +42,8 @@ Example - Apache virtual host configuration
 
 >      <VirtualHost *:443>
 >      ServerAdmin webmaster@localhost
->      ServerName innovation.deda.com
->      ServerAlias innovation.deda.com
+>      ServerName mydomain.com
+>      ServerAlias mydomain.com
 >      ProxyRequests Off
 >      <Proxy>
 >         Order deny,allow
@@ -55,8 +54,9 @@ Example - Apache virtual host configuration
 >      SSLCertificateFile /etc/apache2/ssl/server.crt
 >      SSLCertificateKeyFile /etc/apache2/ssl/server.key
 >      SSLCACertificateFile /etc/apache2/ssl/ca.crt
->      ProxyPass /dss https://innovation.deda.com:9444/
->      ProxyPassReverse /dss https://innovation.deda.com:9444/
+
+>      ProxyPass /dss https://mydomain.com:9444/
+>      ProxyPassReverse /dss https://mydomain.com:9444/
 >      </VirtualHost>
 
 **2. Configure DSS with proxy context path**
