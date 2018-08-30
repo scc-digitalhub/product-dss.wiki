@@ -31,8 +31,10 @@ keytool -list -v -keystore keystore.jks -alias mydomain
 
 ## Security  - Setting Up Secure Vault Configuration (OPTIONAL)
 Encrypt sensitive data in configuration files stored in file system
-1. Locate /repository/conf/security/cipher-text.properties file.  This file contains the alias names and the corresponding plain text password in square brackets.
-2. Locate /bin/ciphertool.sh and run  ciphertool.sh -Dconfigure
+1. Locate _<PRODUCT_HOME>/repository/conf/security/cipher-text.properties_ file.  This file contains the alias names and the corresponding plain text password in square brackets.
+2. Locate _<PRODUCT_HOME>/bin/ciphertool.sh_ and run  ciphertool.sh -Dconfigure
+3. Edit _<PRODUCT_HOME>/repository/conf/security/secret-conf.properties:
+      > keystore.identity.alias=mydomain.com
 
 This security configuration will require to restart DSS providing also the password of the keystore.
 
@@ -60,17 +62,15 @@ Example - Apache virtual host configuration
 >      </VirtualHost>
 
 **2. Configure DSS with proxy context path**
-* Edit <PRODUCT_HOME>/repository/conf/carbon.xml <br/>
+* Edit _<PRODUCT_HOME>/repository/conf/carbon.xml_ <br/>
       Change `<HostName>mydomain.com</HostName>`<br/>
       Change `<MgtHostName>mydomain.com</MgtHostName>`<br/>
       Set `<ProxyContextPath>dss</ProxyContextPath>`<br/>
-* Edit <PRODUCT_HOME>/repository/conf/tomcat/catalina-server.xml
+* Edit _<PRODUCT_HOME>/repository/conf/tomcat/catalina-server.xml_
 Locate HTTPS connector and set 
 > `proxyPort="443" proxyName="mydomain.com/dss"`
-* Edit <PRO_HOME>/repository/conf/security/Owasp.CsrfGuard.Carbon.properties
-> org.owasp.csrfguard.UnprotectedMethods=GET,POST   - this is to support oauth2 extra POST servlet(/forwardmultitenant)
-* Edit  <PRODUCT_HOME>/repository/conf/security/secret-conf.properties
-> keystore.identity.alias=mydomain.com
-* Remember to update the file authenticators.xml according to the new proxy config: <br/>
+* Edit _<PRO_HOME>/repository/conf/security/Owasp.CsrfGuard.Carbon.properties_
+> org.owasp.csrfguard.UnprotectedMethods=GET,POST   # this is to support oauth2 POST servlet (/forwardmultitenant)
+* Remember to update the file _authenticators.xml_ according to the new proxy config: <br/>
 Example: 
 `<Parameter name="LandingPage">https://mydomain.com/dss/carbon/oauth2-sso-acs/custom_login.jsp</Parameter>`
