@@ -83,3 +83,5 @@ To start the server, you run the script wso2server.bat (on Windows) or wso2serve
         
 11. You can populate the environment with the default samples inside the product by running:<br>
 > cd <PRODUCT_HOME/> samples; ant clean; ant
+
+Refer to [this page](https://github.com/coinnovationlab/product-dss/wiki/Deployment-Guidelines-in-Production) for production deployment guidelines.
