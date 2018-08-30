@@ -29,11 +29,11 @@ keytool -list -v -keystore keystore.jks -alias mydomain
 > <PRODUCT_HOME>/repository/conf/sec.policy<br/>
 <br/>
 
-## Security  - Setting Up Secure Vault Configuration 
+## Security  - Setting Up Secure Vault Configuration (OPTIONAL)
 Encrypt sensitive data in configuration files stored in file system
 1. Locate /repository/conf/security/cipher-text.properties file.  This file contains the alias names and the corresponding plain text password in square brackets.
 2. Locate /bin/ciphertool.sh and run  ciphertool.sh -Dconfigure
-3. Custom CallBackHandler<br/>
+
 This security configuration will require to restart DSS providing also the password of the keystore.
 
 ## Adding a Custom Proxy Path
