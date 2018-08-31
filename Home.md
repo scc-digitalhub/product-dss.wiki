@@ -44,7 +44,7 @@ To start the server, you run the script wso2server.bat (on Windows) or wso2serve
              <Parameter name="ServiceProviderID">carbonServer</Parameter>
 	     <Parameter name="IdentityProviderSSOServiceURL">http://localhost:8080/aac</Parameter>
 	     <Parameter name="LandingPage">https://DSS_SERVER:DSS_PORT/carbon/oauth2-sso-acs/custom_login.jsp</Parameter>
-	     <Parameter name="RedirectURL">https://DSS_SERVER:DSS_PORT/oauth2_acs</Parameter>
+	     <Parameter name="RedirectURL">https://mydomain.com/dss_proxy_context_path/oauth2_acs</Parameter>
 	     <Parameter name="UserProvisioningEnabled">true</Parameter>
 	     <Parameter name="TenantProvisioningEnabled">true</Parameter>
 	     <Parameter name="TenantDefault">testdomain.com</Parameter>
