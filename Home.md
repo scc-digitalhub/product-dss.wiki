@@ -48,7 +48,6 @@ To start the server, you run the script wso2server.bat (on Windows) or wso2serve
 	     <Parameter name="UserProvisioningEnabled">true</Parameter>
 	     <Parameter name="TenantProvisioningEnabled">true</Parameter>
 	     <Parameter name="TenantDefault">testdomain.com</Parameter>
-	     <Parameter name="ProvisioningDefaultRole">DSS_PERMISSON_EXAMPLE</Parameter>
 	     <Parameter name="ClientID">YOUR_AAC_CLIENT_ID</Parameter>
 	     <Parameter name="ClientSecret">YOUR_AAC_CLIENT_SECRET</Parameter>
   	     <Parameter name="AuthorizationURL">http://localhost:8080/aac/oauth/authorize</Parameter>
@@ -60,7 +59,6 @@ To start the server, you run the script wso2server.bat (on Windows) or wso2serve
 	     <Parameter name="ApiKeyCheckURL">http://localhost:8080/aac/apikeycheck</Parameter>
 	     <Parameter name="MaxExpireSecToken">86400</Parameter>	     
 	     <Parameter name="ScopesListUserInfo">profile.basicprofile.me profile.accountprofile.me user.roles.me user.roles.read</Parameter>
-	     <Parameter name="ScopesListRoleInfo">user.roles.me user.roles.read</Parameter>
 	     <Parameter name="UserNameField">username</Parameter>
 	     <Parameter name="RoleContext">YOUR_ROLE_CONTEXT</Parameter>
 	     <Parameter name="SelectTenantURL">https://localhost:9444/carbon/oauth2-sso-acs/select_tenant.jsp</Parameter>
