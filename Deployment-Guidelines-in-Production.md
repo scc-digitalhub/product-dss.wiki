@@ -63,9 +63,11 @@ Example - Apache virtual host configuration
 
 **2. Configure DSS with proxy context path**
 * Edit _<PRODUCT_HOME>/repository/conf/carbon.xml_ <br/>
-      Change `<HostName>mydomain.com</HostName>`<br/>
+      Change `<HostName>mydomain.com</HostName>`<br/> 
       Change `<MgtHostName>mydomain.com</MgtHostName>`<br/>
-      Set `<ProxyContextPath>dss</ProxyContextPath>`<br/>
+      Comment the value of ServerURL and uncomment the following:<br/>
+      `<ServerURL>https://mydomain.com:${carbon.management.port}${carbon.context}/services/</ServerURL>`<br/>
+      Uncomment `<ProxyContextPath>dss</ProxyContextPath> <MgtProxyContextPath>dss</MgtProxyContextPath>`<br/>
 * Edit _<PRODUCT_HOME>/repository/conf/tomcat/catalina-server.xml_
 Locate HTTPS connector and set 
 > `proxyPort="443" proxyName="mydomain.com/dss"`
