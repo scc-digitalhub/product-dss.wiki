@@ -2,19 +2,19 @@
 **1. Re-generate the keystore inside _<PRODUCT_HOME>/repository/resources/security_:**<br/>
 	These commands allow you to generate a new Java Keytool keystore file, create a CSR, and import certificates:
 * Generate a Java keystore and key pair<br/>
-keytool -genkey -alias mydomain -keyalg RSA -keystore keystore.jks -keysize 2048 -validity 3650 -dname "CN=mydomain,OU=test,O=test,L=test,S=test,C=TS"  -storepass mypassword -keypass mypassword
-* Generate a certificate signing request (CSR) for an existing Java keystore
-keytool -certreq -alias mydomain -keystore keystore.jks -file mydomain.csr
-* Import a root or intermediate CA certificate to an existing Java keystore
-keytool -import -trustcacerts -alias root -file Thawte.crt -keystore keystore.jks
-* Import a signed primary certificate to an existing Java keystore
-keytool -import -trustcacerts -alias mydomain -file mydomain.crt -keystore keystore.jks
-* Generate a keystore and self-signed certificate
-keytool -genkey -keyalg RSA -alias selfsigned -keystore keystore.jks -storepass password -validity 360 -keysize 2048
-* Change a Java keystore password
-keytool -storepasswd -new new_storepass -keystore keystore.jks
-* Check a particular keystore entry using an alias
-keytool -list -v -keystore keystore.jks -alias mydomain
+`keytool -genkey -alias mydomain -keyalg RSA -keystore keystore.jks -keysize 2048 -validity 3650 -dname "CN=mydomain,OU=test,O=test,L=test,S=test,C=TS"  -storepass mypassword -keypass mypassword`
+* Generate a certificate signing request (CSR) for an existing Java keystore<br/>
+`keytool -certreq -alias mydomain -keystore keystore.jks -file mydomain.csr`
+* Import a root or intermediate CA certificate to an existing Java keystore<br/>
+`keytool -import -trustcacerts -alias root -file Thawte.crt -keystore keystore.jks`
+* Import a signed primary certificate to an existing Java keystore<br/>
+`keytool -import -trustcacerts -alias mydomain -file mydomain.crt -keystore keystore.jks`
+* Generate a keystore and self-signed certificate<br/>
+`keytool -genkey -keyalg RSA -alias selfsigned -keystore keystore.jks -storepass password -validity 360 -keysize 2048`
+* Change a Java keystore password<br/>
+`keytool -storepasswd -new new_storepass -keystore keystore.jks`
+* Check a particular keystore entry using an alias<br/>
+`keytool -list -v -keystore keystore.jks -alias mydomain`
 
 
 **Example:**<br/>
@@ -65,6 +65,7 @@ Example - Apache virtual host configuration
 * Edit _<PRODUCT_HOME>/repository/conf/carbon.xml_ <br/>
       Change `<HostName>mydomain.com</HostName>`<br/> 
       Change `<MgtHostName>mydomain.com</MgtHostName>`<br/>
+      Change `<KeyAlias>mydomain.com</KeyAlias>`<br/>
       Comment the value of ServerURL and uncomment the following:<br/>
       `<ServerURL>https://mydomain.com:${carbon.management.port}${carbon.context}/services/</ServerURL>`<br/>
       Uncomment `<ProxyContextPath>dss</ProxyContextPath> <MgtProxyContextPath>dss</MgtProxyContextPath>`<br/>
