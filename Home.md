@@ -43,7 +43,7 @@ To start the server, you run the script wso2server.bat (on Windows) or wso2serve
 	     <Parameter name="LoginPage">/carbon/admin/login.jsp</Parameter>
              <Parameter name="ServiceProviderID">carbonServer</Parameter>
 	     <Parameter name="IdentityProviderSSOServiceURL">http://localhost:8080/aac</Parameter>
-	     <Parameter name="LandingPage">https://DSS_SERVER:DSS_PORT/carbon/oauth2-sso-acs/custom_login.jsp</Parameter>
+	     <Parameter name="LandingPage">https://mydomain.com/dss_proxy_context_path/carbon/oauth2-sso-acs/custom_login.jsp</Parameter>
 	     <Parameter name="RedirectURL">https://mydomain.com/dss_proxy_context_path/oauth2_acs</Parameter>
 	     <Parameter name="UserProvisioningEnabled">true</Parameter>
 	     <Parameter name="TenantProvisioningEnabled">true</Parameter>
@@ -61,8 +61,8 @@ To start the server, you run the script wso2server.bat (on Windows) or wso2serve
 	     <Parameter name="ScopesListUserInfo">profile.basicprofile.me profile.accountprofile.me user.roles.me user.roles.read</Parameter>
 	     <Parameter name="UserNameField">username</Parameter>
 	     <Parameter name="RoleContext">YOUR_ROLE_CONTEXT</Parameter>
-	     <Parameter name="SelectTenantURL">https://localhost:9444/carbon/oauth2-sso-acs/select_tenant.jsp</Parameter>
-             <Parameter name="TenantSelectedURL">https://localhost:9444/forwardtenant</Parameter>
+	     <Parameter name="SelectTenantURL">https://mydomain.com/dss_proxy_context_path/carbon/oauth2-sso-acs/select_tenant.jsp</Parameter>
+             <Parameter name="TenantSelectedURL">https://mydomain.com/dss_proxy_context_path/forwardtenant</Parameter>
 	     <Parameter name="OauthProviderName">AAC</Parameter>
 	     <Parameter name="SecurityFilterClass">org.wso2.carbon.dataservices.core.security.filter.ServicesSecurityFilter</Parameter>
 	  </Config>
