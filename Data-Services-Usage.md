@@ -20,7 +20,7 @@ After being specified as private, the data service is going to be accessed in tw
 
 1. Providing Authorization Token Header <br/>
 > `https://mydomain.com/dss_proxy_context_path/odata/ODataSampleService/default/$metadata` <br/>
-  `Authorization Header:  Bearer $token$`
+  **`Authorization Header:  Bearer $token$`**
 2. Providing ApiKey Parameter
-> `https://mydomain.com/dss_proxy_context_path/odata/ODataSampleService/default/$metadata?apikey=$apikey$`
+> `https://mydomain.com/dss_proxy_context_path/odata/ODataSampleService/default/$metadata?`**`apikey=$apikey$`**
 
