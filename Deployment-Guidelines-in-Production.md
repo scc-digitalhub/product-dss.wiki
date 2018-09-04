@@ -32,11 +32,12 @@
 ## Security  - Setting Up Secure Vault Configuration (OPTIONAL)
 Encrypt sensitive data in configuration files stored in file system
 1. Locate _<PRODUCT_HOME>/repository/conf/security/cipher-text.properties_ file.  This file contains the alias names and the corresponding plain text password in square brackets.
-2. Locate _<PRODUCT_HOME>/bin/ciphertool.sh_ and run  ciphertool.sh -Dconfigure
+2. Locate <PRODUCT_HOME>/bin/ciphertool.sh_ and run  ciphertool.sh -Dconfigure
 3. Edit _<PRODUCT_HOME>/repository/conf/security/secret-conf.properties:
       > keystore.identity.alias=mydomain.com
 
-This security configuration will require to restart DSS providing also the password of the keystore.
+This security configuration will require to restart DSS providing also the password of the keystore.<br/>
+It is important to mention the fact that when changing the admin password you have to set the new value in the file _<PRODUCT_HOME>/repository/conf/user-mgt.xml_ and using ciphertool it will be part of the sensitive data that are going to be encrypted.
 
 ## Adding a Custom Proxy Path
 **1. Install and configure a reverse proxy** <br/>
