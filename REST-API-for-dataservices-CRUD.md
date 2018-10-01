@@ -12,6 +12,7 @@ In order to expose a SOAP-based admin service as a REST API there are several ta
 * Create Jax-RS  WebApp in order to provide the REST API that is going to consume the OSGi service.
 * Provide multitenancy data services creation through the API, extend admin services in order to switch the AxisConfiguration according to current PrivilegedCarbonContext.
 * Integrate the OAUTH2 security filter in order to allow only authorized access to the REST API for dataservices CRUD.
+* Integrate the Basic Auth security filter in order to allow only authorized access to the REST API for dataservices CRUD.
 
 ## 1. REST API Usage
 
@@ -57,3 +58,8 @@ To delete one dataservice inside specific tenant the following call should be pe
     b. ApiKey query param https://wso2server.com/dss/DSSRestApi/rest_services/newdomain.com/dataService/DATASERVICENAME&apikey=APIKEY_VALUE
 
 Consider the fact that you can delete a dataservice that could be placed inside specific folder,in that case you can provide the exact value: /dataService/FOLDERNAME/DATASERVICENAME 
+
+## 2. WebApp Deployment
+
+In order to deploy the JAX-RS webapp it is important to get the .war from components/data-services/DSSRestApi/target which can be genenrated after compiling the [carbon-data](https://github.com/coinnovationlab/carbon-data) module.<br/>
+Then you should put that .war in the folder repository/deployment/server/webapps.
