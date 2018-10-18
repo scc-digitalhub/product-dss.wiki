@@ -61,5 +61,7 @@ Consider the fact that you can delete a dataservice that could be placed inside 
 
 ## 2. WebApp Deployment
 
-In order to deploy the JAX-RS webapp it is important to get the .war from components/data-services/DSSRestApi/target which can be genenrated after compiling the [carbon-data](https://github.com/coinnovationlab/carbon-data) module.<br/>
-Then you should put that .war in the folder repository/deployment/server/webapps.
+In order to deploy the JAX-RS webapp it is important to get the .war from components/data-services/DSSRestApi/target which can be generated after doing the following: <br/>
+1. compiling the [carbon-data](https://github.com/coinnovationlab/carbon-data) module <br/>
+2. Export Project as Deployable Archive using [WSO2 Developer Studio](https://docs.wso2.com/display/DVS370/Creating+JAX-WS+and+JAX-RS+Service+Projects)
+<br/>Then you should put that .war in the folder repository/deployment/server/webapps.
