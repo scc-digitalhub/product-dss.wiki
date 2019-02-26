@@ -48,6 +48,12 @@ Example - Apache virtual host configuration
 >      ServerName mydomain.com
 >      ServerAlias mydomain.com
 >      ProxyRequests Off
+>      <Directory "/">
+>           RewriteEngine On
+>           RewriteRule csrfPrevention.js$  https://innovation.deda.com/dss/carbon/admin/js/csrfPrevention.js [P]
+>      </Directory>
+
+
 >      <Proxy>
 >         Order deny,allow
 >         Allow from all
@@ -75,12 +81,6 @@ Locate HTTPS connector and set
 > `proxyPort="443" proxyName="mydomain.com/dss"`
 * Edit _<PRODUCT_HOME>/repository/conf/security/Owasp.CsrfGuard.Carbon.properties_
 > org.owasp.csrfguard.UnprotectedMethods=GET,POST   # this is to support oauth2 POST servlet (/forwardmultitenant)
-* Edit _<PRODUCT_HOME>/repository/conf/tomcat/carbon/WEB-INF/web.xml.<br/>
-Search for carbon/admin/js/csrfPrevention.js and update the {$proxy_context_path} by adding the right proxy context path. 
-> <servlet-mapping>
-        <servlet-name>JavaScriptServlet</servlet-name>
-        <url-pattern>{$proxy_context_path}/carbon/admin/js/csrfPrevention.js</url-pattern>
-    </servlet-mapping>
 * Remember to update the file _authenticators.xml_ according to the new proxy config: <br/>
 Example: 
 `<Parameter name="LandingPage">https://mydomain.com/dss/carbon/oauth2-sso-acs/custom_login.jsp</Parameter>`
