@@ -21,6 +21,7 @@
 * `keytool -genkey -alias mydomain -keyalg RSA -keystore wso2carbonDev.jks -keysize 2048 -validity 3650 -dname "CN=mydomain.com,OU=test,O=test,L=test,S=test,C=TS"  -storepass mypassword -keypass mypassword`
 * `keytool -export -alias mydomain.com -file pubkey.cer -keystore wso2carbonDev.jks -storepass mypassword -noprompt`
 * `keytool -import -trustcacerts -alias mydomain.com -file pubkey.cer -keystore client-truststoreDev.jks -storepass mypassword -noprompt`
+* `keytool -importcert -file $somepath/someserver.com -keystore client-truststore.jks -alias "SomeServer"`
 
 **2. Update the following files with the new keyStore name and domain alias:**<br/>
 > <PRODUCT_HOME>/repository/conf/carbon.xml<br/>
