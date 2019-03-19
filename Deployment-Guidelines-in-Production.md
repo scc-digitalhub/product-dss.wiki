@@ -17,10 +17,12 @@
 `keytool -list -v -keystore keystore.jks -alias mydomain`
 
 
-**Example:**<br/>
+**1.1 Example for generating a new keystore:**<br/>
 * `keytool -genkey -alias mydomain -keyalg RSA -keystore wso2carbonDev.jks -keysize 2048 -validity 3650 -dname "CN=mydomain.com,OU=test,O=test,L=test,S=test,C=TS"  -storepass mypassword -keypass mypassword`
 * `keytool -export -alias mydomain.com -file pubkey.cer -keystore wso2carbonDev.jks -storepass mypassword -noprompt`
-* `keytool -import -trustcacerts -alias mydomain.com -file pubkey.cer -keystore client-truststoreDev.jks -storepass mypassword -noprompt`
+* `keytool -import -trustcacerts -alias mydomain.com -file pubkey.cer -keystore client-truststoreDev.jks -storepass mypassword -noprompt` <br/>
+
+**1.2 Example for importing a new certificate :**<br/>
 * `keytool -importcert -file $somepath/someserver.com -keystore client-truststore.jks -alias "SomeServer"`
 
 **2. Update the following files with the new keyStore name and domain alias:**<br/>
