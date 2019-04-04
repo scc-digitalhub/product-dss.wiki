@@ -16,7 +16,8 @@ If the Maven build fails with the error **One or more certificates rejected. Can
 > * `cd META-INF`<br/>
 > * `openssl pkcs7 -in ECLIPSEF.RSA -print_certs -inform DER -out EEF.cer` This certificate can be found also in the root of Product DSS repo.<br/>
 > * `keytool -import -file ECLIPSEF.cer -alias eclipse -keystore "$JAVA_HOME/jre/lib/security/cacerts" -storepass changeit -noprompt`
-<br/>
+
+
 3.  You can find the new binary pack (ZIP file) in the 
 <PRODUCT_HOME>/modules/distribution/target directory 
 4.  Unzip this file in order to start the configuration of the environment 
