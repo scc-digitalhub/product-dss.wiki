@@ -32,7 +32,30 @@ If the Maven build fails with the error **One or more certificates rejected. Can
      mysql -u dssadmin -p dss < '<PRODUCT_HOME>/dbscripts/mysql.sql';  OR mysql5.7.sql
 
 9.  Open the <PRODUCT_HOME>/repository/conf/datasources/master-datasources.xml file and locate the `<datasource>` configuration element.<br>
-You simply have to update the URL pointing to your MySQL database, the username, and password required to access the database and the MySQL driver details 	 
+You simply have to update the URL pointing to your MySQL database, the username, and password required to access the database and the MySQL driver details. See the example below:
+> 
+     <datasource>
+            <name>WSO2_CARBON_DB</name>
+            <description>The datasource used for registry and user manager</description>
+            <jndiConfig>
+                <name>jdbc/WSO2CarbonDB</name>
+            </jndiConfig>
+            <definition type="RDBMS">
+                <configuration>
+                    <url>jdbc:mysql://localhost:3306/$dbname?autoReconnect=true</url>
+                    <username>$user</username>
+                    <password>$password</password>
+                    <driverClassName>com.mysql.jdbc.Driver</driverClassName>
+                    <maxActive>50</maxActive>
+                    <maxWait>60000</maxWait>
+                    <testOnBorrow>true</testOnBorrow>
+                    <validationQuery>SELECT 1</validationQuery>
+                    <validationInterval>30000</validationInterval>
+                    <defaultAutoCommit>true</defaultAutoCommit>
+                </configuration>
+            </definition>
+        </datasource>
+	 
 10.  Run the product in the following modes:<br>
 * **Default**  
 To start the server, you run the script wso2server.bat (on Windows) or wso2server.sh (on Linux/Solaris) from the bin folder.
