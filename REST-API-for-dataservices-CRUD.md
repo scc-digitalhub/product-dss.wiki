@@ -29,6 +29,49 @@ To save or update the configuration of one dataservice inside specific tenant th
     a. Authorization: Bearer <token-value>  
     b. ApiKey query param https://wso2server.com/dss/rest/{tenantDomain}/saveDataService?apikey=APIKEY_VALUE
     
+    Body example:
+    {
+    "data": {
+    "name": "dataServiceTest",
+    "description": "testDescription",
+    "configs": [
+      {
+        "id": "ds_one",
+        "exposeAsODataService": "true",
+        "publicODataService": true,
+        "properties": [
+          {
+            "name": "driverClassName",
+            "value": "org.postgresql.Driver"
+          },
+          {
+            "name": "url",
+            "value": "jdbc:postgresql://postgres:5432/dbname"
+          },
+          {
+            "name": "username",
+            "value": "usernameValue"
+          },
+          {
+            "name": "password",
+            "value": "usernamePassw"
+          },
+          {
+            "name": "dynamicOdataConfig",
+            "value": {
+            	"maxLimit" : "400",
+            	"tables" : [
+	            		{"tableName":"ACCOUNTS","schemaName":"public","columns": 
+     [{"columnName":"column1","type":"STRING"},{"columnName":"column2","type":"TEXT"}, 
+     {"columnName":"column3","type":"String"}]}
+        		]
+            }
+          }
+        ]
+      }
+    ]
+  }
+  }
 ### 1.2. Get dataservice configuration   
 To get the configuration of one dataservice inside specific tenant the following call should be performed:   
 
