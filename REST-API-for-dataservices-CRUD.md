@@ -75,10 +75,10 @@ To save or update the configuration of one dataservice inside specific tenant th
 ### 1.2. Get dataservice configuration   
 To get the configuration of one dataservice inside specific tenant the following call should be performed:   
 
-    GET /{tenantDomain}/getDataService?serviceid=DATASERVICENAME    HTTPS/1.1 
+    GET /{tenantDomain}/getDataService?servicename=DATASERVICENAME    HTTPS/1.1 
     Host: https://mydomain.com/dss_proxy_context_path/rest
     a. Authorization: Bearer <token-value>  
-    b. ApiKey query param https://wso2server.com/dss/rest/{tenantDomain}/getDataService?serviceid=DATASERVICENAME&apikey=APIKEY_VALUE
+    b. ApiKey query param https://wso2server.com/dss/rest/{tenantDomain}/getDataService?servicename=DATASERVICENAME&apikey=APIKEY_VALUE
     
 
 ### 1.3. Get list of dataservices   
