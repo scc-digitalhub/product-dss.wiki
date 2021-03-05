@@ -9,6 +9,9 @@ Given below are the steps you need to follow to build the product from source co
 > * **mvn clean install**                    The binary and source distributions.<br>
 > * **mvn clean install -Dmaven.test.skip=true**  The binary and source distributions, without running any of the unit tests.<br>
 > * **mvn clean install -Dmaven.test.skip=true -o**  The binary and source distributions, without running any of the unit tests, in offline mode. This can be done only if you have already built the source`` at least once.<br>
+
+DSS may also be run with Docker. If you're running it as a Docker container, and find yourself in need of restarting it, please keep in mind that it is necessary to _remove_ the container (`docker rm -f container_name_or_id`) and launch a new one. Stopping and restarting the container without removing it will result in an error.
+
 ### Certificate validation errors
 Product DSS make use of an old version of the Eclipse Equinox framework that is signed with a certificate that is not trusted by recent versions of Java.<br/>
 If the Maven build fails with the error **One or more certificates rejected. Cannot proceed with installation**, that means you have to import the certificate to the Java certificate store.
@@ -16,7 +19,6 @@ If the Maven build fails with the error **One or more certificates rejected. Can
 > * `cd META-INF`<br/>
 > * `openssl pkcs7 -in ECLIPSEF.RSA -print_certs -inform DER -out EEF.cer` This certificate can be found also in the root of Product DSS repo.<br/>
 > * `keytool -import -file ECLIPSEF.cer -alias eclipse -keystore "$JAVA_HOME/jre/lib/security/cacerts" -storepass changeit -noprompt`
-
 
 3.  You can find the new binary pack (ZIP file) in the 
 <PRODUCT_HOME>/modules/distribution/target directory 
